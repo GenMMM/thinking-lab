@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf8ef">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>一份来自 Thinking Lab 的礼物</title>
+<style>
+@font-face{font-family:Type;src:url('media/serif.woff') format('woff');font-display:swap}
+@font-face{font-family:Note;src:url('media/kai.woff') format('woff');font-display:swap}
+@font-face{font-family:Script;src:url('media/italic.woff') format('woff');font-display:swap}
+:root{--ink:#203c36;--secondary:#53685e;--paper:#fbf8ef;--safe:max(14px,env(safe-area-inset-bottom));--pad:max(18px,env(safe-area-inset-top));--h:100vh;--serif:Type,'Songti SC',STSong,serif;--hand:Note,'Kaiti SC',KaiTi,serif}
+@supports (height:100dvh){:root{--h:100dvh}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;height:100%;overflow:hidden}
+body{color:var(--ink);background:var(--paper);font:1rem var(--serif);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
+button,a{touch-action:manipulation;text-decoration:none;color:inherit;font:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid var(--secondary);outline-offset:5px}
+button:active,a:active{opacity:.58}
+h1,h2,p,figure,blockquote{margin:0;font-weight:400}
+#light,.grain{pointer-events:none;position:fixed;inset:0}
+#light{background:radial-gradient(ellipse at 47% 42%,#fffdf7,#fbf8ef 63%,#f5eedf)}
+.grain{background:url('media/grain.png');opacity:.099;mix-blend-mode:multiply;z-index:5}
+.screen{width:100%;height:var(--h);min-height:495px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:var(--pad) 0 var(--safe)}
+#journey{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none;outline:0}
+#journey::-webkit-scrollbar{display:none}
+#music,#back,.dismiss{height:46px;min-width:46px;position:fixed;z-index:11;top:var(--pad);display:grid;place-content:center;color:var(--secondary)}
+#music,.dismiss{right:clamp(14px,4.5vw,66px)}
+#music{border-radius:50%}
+#music svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#music[aria-pressed="true"]{background:#27463a0b;color:var(--ink)}
+#music[aria-pressed="true"] svg{animation:sway 3.8s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-21deg)}}
+#back{left:clamp(16px,4vw,62px);font: .9rem var(--hand);letter-spacing:.08em}
+@keyframes open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:1.07rem var(--hand);letter-spacing:.12em;position:relative;padding:0 5px}
+.link:after{content:'';position:absolute;bottom:4px;height:1px;left:5px;right:7px;background:currentColor;opacity:.59;transition:transform .4s}
+.link:hover:after{transform:scaleX(.64)}
+.opening{text-align:center;align-items:center;display:flex;flex-direction:column;transform:translateY(-2.3vh)}
+.opening h1{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.5vh,36px)}
+.opening span{letter-spacing:.28em;font-size:clamp(1.08rem,2.35vh,1.45rem);padding-left:.28em}
+.opening em,.signature{font:normal clamp(2.95rem,min(12.7vw,7.9vh),5.65rem)/1.13 Script,'Times New Roman',serif;letter-spacing:-.035em}
+.opening time,.date{font:clamp(1.05rem,2.1vh,1.3rem) Georgia,serif;color:var(--secondary);letter-spacing:.14em}
+.opening time{margin-top:clamp(56px,11vh,115px)}
+#unwrap{position:absolute;bottom:max(calc(var(--safe) + 16px),8vh);font-size:1.12rem}
+#cover{cursor:pointer}
+#cover h1,#names h2{animation:open .9s both}
+#cover time,#unwrap,#meng{animation:open .9s .24s both}
+#names h2{font-size:clamp(1.5rem,3.65vh,2.12rem);letter-spacing:.11em}
+#names{gap:clamp(64px,13vh,158px);padding-bottom:14vh}
+#meng{font:clamp(1.9rem,4.8vh,2.7rem) var(--hand);padding:0 14px 20px;letter-spacing:.15em}
+#shelf{min-height:580px;text-align:center;gap:clamp(18px,4vh,38px);padding-top:calc(var(--pad) + 45px);padding-bottom:calc(var(--safe) + 72px)}
+#shelf h2{letter-spacing:.06em;font-size:clamp(1.25rem,2.9vh,1.75rem)}
+#shelf time{display:block;font:italic 1.1rem Georgia,serif;letter-spacing:.06em;color:var(--secondary);margin-top:12px}
+.wall{--cw:min(20.5vw,9.67vh,105px);--gap:min(7vw,3.1vh,32px);display:flex;flex-wrap:wrap;justify-content:center;width:calc(3 * var(--cw) + 2 * var(--gap) + 1px);gap:min(2.25vh,24px) var(--gap)}
+.wall img{width:var(--cw);aspect-ratio:288/412;object-fit:cover;box-shadow:1px 3px 7px #50382525;animation:open .66s both;animation-delay:var(--delay)}
+.hint{position:absolute;bottom:var(--safe);left:50%;transform:translateX(-50%);font:.9rem var(--hand);color:var(--secondary);letter-spacing:.14em;min-height:48px;padding:0 8px}
+.hint:after{display:block;content:'';height:19px;width:1px;background:currentColor;margin:9px auto 0;opacity:.58;transform-origin:bottom;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(.48);opacity:.26}}
+#quotes{padding:6vh 0 5vh}
+.quotation{margin:auto;width:min(76.5vw,412px);min-height:22.65vh;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;position:relative;padding:22px 0;will-change:opacity,transform;transition:opacity .12s linear,transform .15s linear}
+.quotation p{position:relative;font:clamp(1.05rem,min(5vw,2.55vh),1.43rem)/1.72 var(--serif);letter-spacing:.003em}
+.quotation p:before{content:'“';font:2.35rem/1 Georgia,serif;color:#829080;position:absolute;top:-3px;left:-.71em}
+.quotation footer{font:clamp(.9rem,1.92vh,1.07rem)/1.62 var(--hand);color:var(--secondary);margin-top:16px}
+.quotation footer span{display:inline-block;margin-left:.55em}
+.quotation.big{min-height:51vh;padding:76px 0 33px}
+.big p{font-size:clamp(1.1rem,min(5.48vw,2.8vh),1.56rem);line-height:1.88}
+.big p:before{font-size:3.8rem;left:-.12em;top:-.99em}
+.big footer{margin-top:clamp(23px,4.8vh,46px);font-size:clamp(1rem,2vh,1.12rem);line-height:1.8}
+.big footer:before{content:'';display:block;height:1px;width:24px;background:#7c897e92;margin-bottom:16px}
+.big footer span{display:block;margin-left:0}
+#lastQuote{min-height:52vh;padding-bottom:5vh}
+#toward{position:relative;left:0;transform:none;margin:0 auto 9vh;display:block;bottom:0}
+#performance{min-height:540px;isolation:isolate;overflow:hidden}
+#letter{font:clamp(1.02rem,min(5.12vw,2.65vh),1.45rem)/1.95 var(--hand);width:min(78vw,395px);transition:opacity 1s}
+#letter p+p{margin-top:clamp(30px,7.6vh,76px)}
+#letter p:first-child{font:1.2em var(--serif)}
+#letter span{display:block;opacity:0;transform:translateY(5px);transition:opacity .9s,transform .9s}
+#letter span.on{opacity:1;transform:none}
+#poemStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:3vh}
+#card{width:min(92vw,calc((var(--h) - 160px)*.60),465px);min-width:min(235px,85vw);aspect-ratio:3/5;background:#fff7e8;box-shadow:0 3px 9px #54392010,0 13px 45px #54392017;overflow:hidden;position:relative;border-radius:2px}
+#card:before{content:'';display:block;padding-top:166.6667%}
+#card img,.segment{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;user-select:none}
+#card img.drawing{top:60%;height:40%;mask-image:linear-gradient(transparent 0%,#000 33%);-webkit-mask-image:linear-gradient(transparent 0%,#000 33%)}
+/* At first, only the distant ridge occupies the paper. The foreground is out of the clip. */
+#card #ridge{clip-path:polygon(8% 47%,49% 42%,67% 40%,77% 35%,100% 33%,100% 54%,66% 56%,20% 61%,8% 59%);
+ mask-image:radial-gradient(ellipse 62% 13% at 65% 47%,#000 15%,transparent 96%);
+ -webkit-mask-image:radial-gradient(ellipse 62% 13% at 65% 47%,#000 15%,transparent 96%);
+ filter:blur(.85px);transition:opacity 2.75s ease-out,filter 3.5s ease;opacity:0}
+#card.mist #ridge{opacity:.86;filter:blur(.26px)}
+#card.pencil #ridge,#card.finish #ridge{opacity:0}
+#card #graph{opacity:0;filter:blur(1.4px);transition:opacity 2s,filter 4s;clip-path:inset(0 0 40% 0)}
+#card.foothills #graph{opacity:.8;clip-path:inset(0);mask-image:linear-gradient(#0000,#000 16%,#000 60%,#0000 69%);-webkit-mask-image:linear-gradient(#0000,#000 16%,#000 60%,#0000 69%)}
+#card.pencil #graph{opacity:1;filter:none}
+#card #near{clip-path:inset(54% 0 0 0);opacity:0;transition:opacity 2.6s ease;mask-image:linear-gradient(transparent 55%,#000 66%);-webkit-mask-image:linear-gradient(transparent 55%,#000 66%)}
+#card.pencil #near{opacity:1}
+#card.finish #near{visibility:hidden;transition:visibility 0s 1.9s}
+#card.color #water{opacity:1}
+#wave{position:absolute;inset:0;mask-image:linear-gradient(147deg,#000 34%,transparent 56%);-webkit-mask-image:linear-gradient(147deg,#000 34%,transparent 56%);mask-size:230% 230%;-webkit-mask-size:230% 230%;mask-position:0 0;-webkit-mask-position:0 0;transition:mask-position 6.7s ease-in-out,-webkit-mask-position 6.7s ease-in-out}
+#card.color #wave{mask-position:100% 100%;-webkit-mask-position:100% 100%}
+#water{transition:opacity 2.6s}
+.segment{background:url('media/poem.jpg') center/100% 100% no-repeat;transition:opacity 1.4s;pointer-events:none}
+.segment.on{opacity:1}
+#card #complete{transition:opacity 1.7s}
+#card.finish #complete{opacity:1;user-select:auto;-webkit-user-select:auto}
+#moveOn{transition:opacity .7s}
+#skip{position:absolute;right:6%;bottom:var(--safe);font:.9rem var(--hand);min-height:48px;color:var(--secondary)}
+#tail{position:relative;isolation:isolate}
+#scenery{position:sticky;top:0;height:var(--h);margin-bottom:calc(-1 * var(--h));z-index:-1;pointer-events:none}
+#scenery img{position:absolute;bottom:0;height:47%;width:100%;object-fit:cover;object-position:62% 100%;-webkit-mask-image:linear-gradient(transparent,#000 31%);mask-image:linear-gradient(transparent,#000 31%);opacity:.19}
+#own{padding:8vh 0 12vh}
+#own .quotation{min-height:59vh}
+#own .quotation:last-child{min-height:79vh}
+#ending{min-height:490px;padding:0;justify-content:flex-start;text-align:center}
+#ending h2{font-size:clamp(1.3rem,3.17vh,2rem);line-height:2.1;margin-top:max(72px,13vh);letter-spacing:.055em}
+.signature{margin-top:6.7vh;font-size:clamp(1.7rem,3.8vh,2.6rem)}
+.date{font-size:1rem;margin-top:2.2vh}
+.actions{margin-top:7vh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,13vw,102px)}
+#savebox{display:flex;align-items:center;justify-content:center;gap:16px;flex-direction:column;background:#142922ee;position:fixed;inset:0;z-index:30;color:var(--paper);font-family:var(--hand);padding:calc(var(--pad) + 36px) 0 var(--safe);overflow:auto}
+#savebox img{display:block;max-width:92%;max-height:65vh;max-height:65dvh;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#savebox .dismiss{color:inherit;font:normal 30px/1 Georgia}
+#savebox .link{color:inherit}
+#savebox div{display:flex;gap:40px}
+#tip{position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:5px;font:1rem var(--hand);width:max-content;max-width:90%;z-index:40}
+@media(min-aspect-ratio:1/1){#scenery img{height:55%;object-position:60% 77%;mask-image:linear-gradient(transparent,#000 46%);-webkit-mask-image:linear-gradient(transparent,#000 46%)}.actions{margin-top:5vh}#ending h2{margin-top:9vh}.signature{margin-top:4.8vh}.opening em{font-size:clamp(4.8rem,8vw,7rem)}.opening h1{gap:4vh}}
+@media(max-height:600px){#ending .actions{margin-top:26px}#ending h2{margin-top:65px;line-height:1.7}#ending .signature{margin-top:27px}#scenery{min-height:490px;margin-bottom:calc(-1 * max(var(--h),490px))}.wall{--cw:min(20vw,58px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#back,#music{border-radius:50%;background:radial-gradient(closest-side,#fcfaf1e0 45%,transparent 100%)}
+#music[aria-pressed=true]{background:#dfe2d688}
+#card.finish .segment,#card.finish #wave,#card.finish #graph{visibility:hidden;transition:visibility 0s 1.9s}
+@media(min-aspect-ratio:5/4){
+ #scenery img{left:50%;transform:translateX(-50%);width:min(100%,123vh);height:64%;object-position:50% bottom;mask-image:linear-gradient(transparent 0%,transparent 21%,black 57%),linear-gradient(90deg,transparent,black 14%,black 86%,transparent);-webkit-mask-image:linear-gradient(transparent 0%,transparent 21%,black 57%),linear-gradient(90deg,transparent,black 14%,black 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
+@media(max-width:480px){#music,#back{top:max(4px,env(safe-area-inset-top))}#back{left:3px}#music{right:4px}}
+@media(max-width:355px){.quotation p{font-size:1rem}.quotation{width:79vw}.quotation footer{font-size:.86rem}.big p{font-size:1.075rem}.big footer{font-size:.95rem}#letter{width:83vw}}
+#controls{position:fixed;top:var(--pad);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;color:var(--secondary);height:46px;z-index:12;font:.92rem var(--hand);white-space:nowrap}
+#controls:before{content:"";position:absolute;pointer-events:none;z-index:-1;background:linear-gradient(#fbf8ef 51%,#fbf8efec 74%,#fbf8ef00);left:50%;transform:translateX(-50%);width:100vw;top:calc(-1 * var(--pad));height:calc(72px + var(--pad))}
+#controls button{height:46px;display:inline-flex;align-items:center;gap:7px;padding:0 12px}
+#controls button:active{opacity:.52}
+#controls button:first-child:before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#controls button[aria-pressed="true"]:before{width:4px;height:12px;border:0;border-left:2px solid currentColor;border-right:2px solid currentColor}
+#controls i{height:12px;border-left:1px solid #53685e55}
+#back,#music{z-index:13}
+#moveOn{padding-bottom:0}
+#moveOn:after{display:none}
+#moveOn:before{content:"";position:absolute;bottom:4px;left:8px;right:10px;height:1px;background:currentColor;opacity:.45}
+@media(max-width:480px){#controls{top:max(4px,env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#card img,#card .segment{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="light"></div><div class="grain"></div>
+<button id="music" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><svg viewBox="0 0 24 24"><path d="M9 17V5L20 3v12M9 8l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button>
+<button id="back" hidden>返回</button>
+<div id="controls" hidden role="group" aria-label="长卷播放">
+<button id="autoButton" aria-pressed="false">自动滚动</button><i aria-hidden="true"></i><button id="pace" title="切换滚动速度">常速</button></div>
+<main id="journey" tabindex="-1">
+ <section id="cover" class="screen">
+  <div class="opening"><h1><span>这是一份来自</span><em lang="en">Thinking Lab</em><span>的礼物</span></h1><time datetime="2026-12-24">2026 · 12 · 24</time></div>
+  <button id="unwrap" class="link">拆开礼物</button>
+ </section>
+ <section id="names" class="screen" hidden><h2>找到你的名字</h2><button id="meng" class="link">蒙蒙</button></section>
+ <div id="gift" hidden>
+  <section id="shelf" class="screen"><h2>这一年，我们一起读过<time>2026</time></h2><div class="wall"><img src="media/book0.jpg" alt="The Inner Game of Tennis" style="--delay:0.00s"><img src="media/book1.jpg" alt="《非暴力沟通 · 实践篇》" style="--delay:0.13s"><img src="media/book2.jpg" alt="《反脆弱》" style="--delay:0.26s"><img src="media/book3.jpg" alt="《原子习惯》" style="--delay:0.39s"><img src="media/book4.jpg" alt="《我二十一岁那年》" style="--delay:0.52s"><img src="media/book5.jpg" alt="《未来简史》" style="--delay:0.65s"><img src="media/book6.jpg" alt="《界限》" style="--delay:0.78s"><img src="media/book7.jpg" alt="《显化》" style="--delay:0.91s"><img src="media/book8.jpg" alt="《般若波罗蜜多心经》" style="--delay:1.04s"><img src="media/book9.jpg" alt="《非对称风险》" style="--delay:1.17s"><img src="media/book10.jpg" alt="《合作的进化》" style="--delay:1.30s"></div><button class="hint" id="toQuotes">阅读书摘</button></section>
+  <section id="quotes" aria-label="这一年的书摘"><blockquote class="quotation"><p>玫瑰刚打苞时，我们也不会<br>责怪它怎么还没开花。</p><footer>蒂莫西·加尔韦<span>The Inner Game of Tennis</span></footer></blockquote><blockquote class="quotation"><p>风能吹灭蜡烛，<br>也能让火烧得更旺。</p><footer>纳西姆·尼古拉斯·塔勒布<span>《反脆弱》</span></footer></blockquote><blockquote class="quotation"><p>有了成就，人们最常见的反应<br>是渴望得到更多，很少就此满足。</p><footer>尤瓦尔·赫拉利<span>《未来简史》</span></footer></blockquote><blockquote class="quotation"><p>你的每一次行动，都在为你<br>想成为的那种人投上一票。</p><footer>詹姆斯·克利尔<span>《原子习惯》</span></footer></blockquote><blockquote class="quotation"><p>照顾自己，从设立界限开始。</p><footer>内德拉·格洛弗·塔瓦布<span>《界限》</span></footer></blockquote><blockquote class="quotation"><p>心无罣碍，<br>无罣碍故，无有恐怖。</p><footer>玄奘  译<span>《般若波罗蜜多心经》</span></footer></blockquote><blockquote class="quotation"><p>想象梦想中的家时，也要想象一下，<br>住在那里是什么感觉。</p><footer>罗克西·纳夫西<span>《显化》</span></footer></blockquote><blockquote class="quotation"><p>没有信任，便没有友谊。</p><footer>纳西姆·尼古拉斯·塔勒布<span>《非对称风险》</span></footer></blockquote><blockquote class="quotation"><p>合作之所以可能，<br>是因为双方或许还会再见。</p><footer>罗伯特·阿克塞尔罗德<span>《合作的进化》</span></footer></blockquote><blockquote class="quotation"><p>任何值得做的事，<br>即使没有做好也值得。</p><footer>马歇尔·卢森堡<span>《非暴力沟通 · 实践篇》</span></footer></blockquote><blockquote class="quotation big" id="lastQuote"><p>新朋友又带新的朋友来，<br>然后都成了老朋友。</p><footer>史铁生<span>《我二十一岁那年》</span></footer></blockquote></section>
+  <button class="hint" id="toward">继续</button>
+  <section id="performance" class="screen" aria-label="从你的话里拾得一首诗">
+   <div id="letter"><p><span>蒙蒙，</span></p><p><span>谢谢你一次又一次，</span><span>把大家约到一起。</span></p><p><span>这一年，我们读过许多人的文字。</span><span>今天，想请你读一读自己的。</span></p><p><span>从你在读书会说过的话里，</span><span>我们拾得了一首诗。</span></p></div>
+   <div id="poemStage" hidden><figure id="card">
+     <img class="drawing" id="ridge" src="media/graphite.jpg" alt="">
+     <img class="drawing" id="graph" src="media/graphite.jpg" alt="">
+     <img class="drawing" id="near" src="media/graphite.jpg" alt="">
+     <div id="wave"><img class="drawing" id="water" src="media/valley.jpg" alt=""></div>
+     <img id="complete" src="media/poem.jpg" alt="蒙蒙《那一面》。我很想到环境里去。就外面亮亮的，金灿灿的。这边是乌云，那边还有太阳。我从他身上会看到很多自己。那一面，就是自己作为动物的那一面。太阳还能照在雪山上，然后眼前是草原。">
+    </figure></div>
+   <button id="skip" hidden>看完整首诗</button><button id="moveOn" class="hint" hidden>读一读原话</button>
+  </section>
+  <div id="tail" hidden><div id="scenery"><img src="media/valley.jpg" alt="雪山前的草坡上，一只黑白猫静静地望向河谷。"></div>
+   <section id="own" aria-label="你的原话"><blockquote class="quotation big"><p>我很想到环境里去。</p><footer>蒙蒙<span>2026.05.10　《原子习惯》</span></footer></blockquote><blockquote class="quotation big"><p>我从他身上会看到很多自己。<br>那一面，<br>就是自己作为动物的那一面。</p><footer>蒙蒙<span>2026.12.02　《界限》</span></footer></blockquote><blockquote class="quotation big"><p>这边是乌云，<br>然后那边还有太阳，<br>太阳还能照在雪山上，<br>然后眼前是草原。</p><footer>蒙蒙<span>2026.11.25　《显化》</span></footer></blockquote></section>
+   <section id="ending" class="screen">
+    <h2>愿来年，<br>有好书，也有好天气。</h2>
+    <div class="signature">Thinking Lab</div><time class="date">2026 · 12 · 24</time>
+    <div class="actions"><button id="return" class="link">回到诗签</button><button id="save" class="link">保存诗签</button></div>
+   </section>
+  </div>
+ </div>
+</main>
+<div id="savebox" hidden role="dialog" aria-modal="true" aria-label="保存诗签">
+ <button class="dismiss" id="close" aria-label="关闭">×</button>
+ <img id="saved" src="media/poem.jpg" alt="蒙蒙 · 那一面">
+ <p>长按图片，保存到相册</p>
+ <div><a class="link" id="download" download="蒙蒙-那一面.jpg" href="media/poem.jpg">下载图片</a><button class="link" id="share" hidden>分享图片</button></div>
+</div>
+<div role="status" id="tip" hidden></div>
+<script>'use strict';
+const $=s=>document.getElementById(s), sc=$('journey'), card=$('card'),performanceArea=$('performance');
+const low=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quotes=Array.from(document.querySelectorAll('.quotation')), letter=Array.from(document.querySelectorAll('#letter span'));
+let statusNow='waiting',step=0,timers=[],frame=0,tipTimer;
+const clamp=n=>Math.min(1,Math.max(0,n));
+function notify(msg){clearTimeout(tipTimer);$('tip').textContent=msg;$('tip').hidden=false;tipTimer=setTimeout(()=>$('tip').hidden=true,3100)}
+const panels=[$('cover'),$('names'),$('gift')];
+function show(n){
+ mode="";stopAuto();
+ step=n;
+ panels.forEach((el,i)=>el.hidden=n!==i);
+ $('back').hidden=n===0;$('back').textContent=n===1?'封面':'返回';
+ sc.scrollTop=0;sc.focus({preventScroll:true});refresh();
+ if(n===2&&!low)startAuto('books',4400)
+}
+function setLater(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function jump(el,instant=false){
+ const y=sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top;
+ if(low||instant||!sc.scrollTo)sc.scrollTop=y;
+ else sc.scrollTo({top:y,behavior:'smooth'})
+}
+$('cover').onclick=()=>show(1);
+$('meng').onclick=()=>show(2);
+$('back').onclick=()=>{if(step===2)resetFilm();show(Math.max(0,step-1))};
+$('toQuotes').onclick=()=>{stopAuto();jump($('quotes'))};
+$('toward').onclick=()=>{stopAuto();jump(performanceArea)};
+$('moveOn').onclick=readOriginals;
+$('return').onclick=()=>{stopAuto();jump(performanceArea,true);sc.focus({preventScroll:true})};
+const slices=[[64,268,0,505],[281,416],[417,530],[531,637],[640,754],[755,861],[863,982],[983,1067],[1068,1180],[1181,1293],[1294,1397]];
+let segs=slices.map(([t,b,l=0,r=1200])=>{
+ const el=document.createElement('div');el.className='segment';
+ const box='inset('+t/20+'% '+((1200-r)/12)+'% '+((2000-b)/20)+'% '+l/12+'%)';
+ el.style.clipPath=box;el.style.webkitClipPath=box;
+ card.insertBefore(el,$('complete'));return el;
+});
+function resetFilm(){
+ clearTimeout(settle);settle=0;clearTimers();statusNow='waiting';$('tail').hidden=true;$('moveOn').hidden=true;$('skip').hidden=true;
+ $('poemStage').hidden=true;$('letter').hidden=false;$('letter').style.opacity='';
+ card.className='';segs.concat(letter).forEach(el=>el.classList.remove('on'));
+ $('skip').textContent='看完整首诗'
+}
+function finish(fast){
+ clearTimers();statusNow='done';
+ $('letter').hidden=true;$('poemStage').hidden=false;card.classList.add('finish');
+ $('tail').hidden=false;$('skip').hidden=true;
+ setLater(()=>{$('moveOn').hidden=false},fast?420:3100);refresh()
+}
+function play(){
+ mode='';stopAuto();
+ statusNow='playing';
+
+ const skips=$('skip');
+ if(low){
+  letter.forEach(el=>el.classList.add('on'));skips.textContent='读诗';skips.hidden=false;return
+ }
+ const lt=[0,1100,2150,3750,5180,6820,8070];
+ letter.forEach((el,j)=>setLater(()=>el.classList.add('on'),lt[j]));
+ setLater(()=>{$('letter').style.opacity='0'},10200);
+ setLater(()=>{
+  $('letter').hidden=true;
+  $('poemStage').hidden=false;
+  skips.hidden=false;card.classList.add('mist')
+ },11300);
+ const lineTimes=[11600,13050,15200,16350,18100,19450,21500,23550,24850,27400,29500];
+ segs.forEach((seg,i)=>setLater(()=>seg.classList.add('on'),lineTimes[i]));
+ setLater(()=>card.classList.add('foothills'),15350);
+ setLater(()=>card.classList.add('pencil'),18100);
+ setLater(()=>card.classList.add('color'),21900);
+ setLater(()=>finish(false),31400);
+}
+$('skip').onclick=()=>finish(true);
+let settle=0;
+// Both scrolls run in the same native scroll container. A hand on the page always wins.
+const controls=$('controls'), autoButton=$('autoButton'), pace=$('pace');
+const speeds=[{label:'慢速',px:31},{label:'常速',px:50},{label:'快速',px:76}];
+let rate=1,mode='',drive='',waitUntil=0,lastTime=0,position=0,loopId=0,delayStart=0;
+let inContact=false,quietUntil=0;
+function updateControls(){
+ controls.hidden=!mode||step!==2||!$('savebox').hidden;
+ autoButton.setAttribute('aria-pressed',String(!!drive));
+ autoButton.textContent=drive?'暂停':'自动滚动';
+ autoButton.setAttribute('aria-label',drive?'暂停自动滚动':'从这里自动滚动');
+ pace.textContent=speeds[rate].label;
+ pace.setAttribute('aria-label',pace.textContent+'，点击切换至'+speeds[(rate+1)%3].label);
+}
+function stopAuto(){
+ if(loopId)cancelAnimationFrame(loopId);
+ loopId=0;drive='';lastTime=0;waitUntil=0;clearTimeout(delayStart);delayStart=0;
+ updateControls()
+}
+function offset(target){return sc.scrollTop+target.getBoundingClientRect().top-sc.getBoundingClientRect().top}
+function tick(now){
+ loopId=0;
+ if(!drive)return;
+ if(document.hidden||step!==2||!$('savebox').hidden){stopAuto();return}
+ const bottom=sc.scrollHeight-sc.clientHeight;
+ const end=drive==='books'?Math.min(bottom,offset(performanceArea)):bottom;
+ const dt=lastTime?Math.min(50,Math.max(now-lastTime,0)):0;
+ lastTime=now;
+ if(now>=waitUntil){
+  const h=sc.clientHeight;
+  const speed=speeds[rate].px*(drive==='words'?.84:1)*Math.max(.8,Math.min(1.18,h/800));
+  const remaining=end-position;
+  position=Math.min(end,position+dt/1000*speed*(remaining<Math.min(420,h*.54)?2.15:1));
+  sc.scrollTop=position;
+  if(end-position<=.6){
+   sc.scrollTop=end;stopAuto();refresh();return
+  }
+ }
+ loopId=requestAnimationFrame(tick)
+}
+function startAuto(zone,delay=0){
+ stopAuto();
+ if(!zone||step!==2||document.hidden)return;
+ mode=drive=zone;
+ position=Math.max(0,sc.scrollTop);waitUntil=performance.now()+delay;
+ updateControls();loopId=requestAnimationFrame(tick)
+}
+function zoneFor(y,h){
+ if(step!==2)return '';
+ if(y>Math.min(15,h*.04)&&statusNow!=='playing')return 'books';
+ if(statusNow==='done'&&y< -h*.12&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-5)return 'words';
+ return ''
+}
+function respondToHand(){
+ if(drive||delayStart)stopAuto();
+ clearTimeout(settle);settle=0;quietUntil=performance.now()+480;
+}
+autoButton.onclick=()=>{if(drive)stopAuto();else startAuto(mode)};
+pace.onclick=()=>{rate=(rate+1)%speeds.length;updateControls()};
+sc.addEventListener('touchstart',()=>{inContact=true;respondToHand()},{passive:true});
+function releaseHand(){inContact=false;quietUntil=performance.now()+240;refresh()}
+sc.addEventListener('touchend',releaseHand,{passive:true});
+sc.addEventListener('touchcancel',releaseHand,{passive:true});
+sc.addEventListener('pointerdown',respondToHand,{passive:true});
+sc.addEventListener('wheel',respondToHand,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto()});
+document.addEventListener('keydown',e=>{
+ if(['PageUp','PageDown','ArrowUp','ArrowDown','Home','End',' '].includes(e.key)&&e.target!==autoButton&&e.target!==pace)respondToHand()
+});
+function readOriginals(){
+ stopAuto();
+ const target=$('own');jump(target);
+ if(!low)delayStart=setTimeout(()=>{delayStart=0;if(step===2&&statusNow==='done')startAuto('words',2000)},720)
+}
+
+function draw(){
+ frame=0;if(step!==2)return;
+ const h=sc.clientHeight;
+ const p=performanceArea.getBoundingClientRect();
+ const y=p.top-sc.getBoundingClientRect().top;
+ const area=zoneFor(y,h);
+ if(mode!==area){mode=area;updateControls()}
+ if(statusNow==='waiting'&&y<h*.27&&!drive&&!inContact){
+  if(y<7){clearTimeout(settle);settle=0;play()}
+  else if(!settle)settle=setTimeout(()=>{settle=0;if(step===2&&statusNow==='waiting'&&!drive&&!inContact&&performanceArea.getBoundingClientRect().top<sc.clientHeight*.27)jump(performanceArea)},Math.max(340,quietUntil-performance.now()+100))
+ }else if(statusNow==='playing'&&y>h*.76)resetFilm();
+ let reads=quotes.map(el=>el.getBoundingClientRect())
+ quotes.forEach((el,i)=>{
+  const rect=reads[i];
+  if(rect.height===0||low){el.style.opacity=1;return}
+  let a=clamp((h-rect.top)/Math.min(145,h*.17));
+  let b=clamp(rect.bottom/Math.min(76,h*.10));
+  el.style.opacity=String(Math.min(a,b));
+  el.style.transform='translateY('+((1-a)*9).toFixed(1)+'px)';
+ });
+ if(statusNow==='done'){
+  const r=$('ending').getBoundingClientRect();
+  const a=clamp((h-r.top)/(h*.88));
+  $('scenery').firstElementChild.style.opacity=String(.19+.81*a*a*(3-2*a))
+ }
+}
+function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
+sc.addEventListener('scroll',refresh,{passive:true});
+window.addEventListener('resize',refresh);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',refresh);
+let savedFile;
+function modalOpen(){
+ mode='';stopAuto();
+ $('savebox').hidden=false;
+ sc.setAttribute('inert','');sc.setAttribute('aria-hidden','true');
+ $('back').hidden=true;$('music').hidden=true;
+ $('close').focus({preventScroll:true});
+}
+function modalClose(){
+ $('savebox').hidden=true;sc.removeAttribute('inert');sc.removeAttribute('aria-hidden');
+ $('back').hidden=false;$('music').hidden=false;$('save').focus({preventScroll:true})
+}
+$('save').onclick=modalOpen;
+$('savebox').onclick=e=>{if(e.target===$('savebox'))modalClose()};
+$('close').onclick=modalClose;
+if(navigator.share&&navigator.canShare&&$('complete').decode){
+ $('complete').decode().then(()=>fetch($('complete').src)).then(res=>res.blob()).then(blob=>{
+ savedFile=new File([blob],'蒙蒙-那一面.jpg',{type:'image/jpeg'});
+ $('share').hidden=!navigator.canShare({files:[savedFile]})
+ }).catch(()=>{})
+}
+$('share').onclick=async()=>{try{await navigator.share({files:[savedFile]})}catch(e){if(e.name!=='AbortError')notify('可以长按图片保存，再从相册分享。')}};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('savebox').hidden)modalClose();else if(step===2&&statusNow==='playing')finish(true);else if(step>0)$('back').click()}
+ if(e.key==='Tab'&&!$('savebox').hidden){
+  let last=$('share').hidden?$('download'):$('share');
+  if(e.shiftKey&&document.activeElement===$('close')){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();$('close').focus()}
+ }
+});
+refresh();
+let context,clock,beat=0,next;
+const melody=[62,69,73,76,0,73,69,0,59,66,69,74,0,69,66,0,55,62,69,71,0,74,71,0,57,64,69,0,66,0,64,0];
+function schedule(){
+ while(next<context.currentTime+.8){
+  let midi=melody[beat%melody.length],t=next;
+  if(midi&&t>=context.currentTime)for(let k of [1,2]){
+   let wave=context.createOscillator(),volume=context.createGain();
+   wave.frequency.value=440*Math.pow(2,(midi-69)/12)*k;
+   volume.gain.setValueAtTime(0,t);volume.gain.linearRampToValueAtTime(k===1?.036:.006,t+.044);
+   volume.gain.exponentialRampToValueAtTime(.0001,t+3.5/k);
+   wave.connect(volume);volume.connect(context.destination);wave.start(t);wave.stop(t+3.55/k)
+  }
+  beat++;next+=.66;
+ }
+}
+$('music').onclick=async()=>{
+ try{
+  const on=!clock;
+  if(on){
+   context=context||new (window.AudioContext||window.webkitAudioContext)();
+   await context.resume();next=context.currentTime+.08;schedule();clock=setInterval(schedule,320)
+  }else{clearInterval(clock);clock=0;await context.suspend()}
+  $('music').setAttribute('aria-pressed',String(on));$('music').title=on?'暂停音乐':'播放音乐';$('music').setAttribute('aria-label',$('music').title);
+ }catch{notify('当前浏览器无法播放音乐。')}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clock)$('music').click()});
+</script>
+<!-- © 2017-2024 Adobe (http://www.adobe.com/).
+Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'.
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+ .
+ This license is copied below, and is also available with a FAQ at:
+ http://scripts.sil.org/OFL
+ .
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ .
+ PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves.
+ The fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works.  The fonts and derivatives,
+ however, cannot be released under any other type of license.  The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ .
+ .
+ DEFINITIONS
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to, deleting,
+ or substituting ? in part or in whole ?
+ any of the components of the Original Version, by changing formats or
+ by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,in
+    Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+    redistributed and/or sold with any software, provided that each copy
+    contains the above copyright notice and this license. These can be
+    included either as stand-alone text files, human-readable headers or
+    in the appropriate machine-readable metadata fields within text or
+    binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+    Name(s) unless explicit written permission is granted by the
+    corresponding Copyright Holder. This restriction only applies to the
+    primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+    Software shall not be used to promote, endorse or advertise any
+    Modified Version, except to acknowledge the contribution(s) of the
+    Copyright Holder(s) and the Author(s) or with their explicit written
+    permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+    be distributed entirely under this license, and must not be distributed
+    under any other license. The requirement for fonts to remain under
+    this license does not apply to any document created using the Font
+    Software.
+ .
+ .
+ .
+ TERMINATION
+ This license becomes null and void if any of the above conditions are not met.
+ .
+ .
+ .
+ DISCLAIMER
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+ DEALINGS IN THE FONT SOFTWARE. -->
+</body></html>
