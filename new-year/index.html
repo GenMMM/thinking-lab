@@ -720,18 +720,49 @@ function brandedCanvas(image,paper){
  chars.forEach((ch,i)=>{ctx.fillText(ch,x,h+footer/2);x+=widths[i]+space});
  return c
 }
-let brandedSaveTicket=0,brandedSaveURL='';
+let brandedSaveTicket=0,brandedSaveURL='',brandedSaveImage=null,brandedSaveTask=null;
+function publishBrandedSave(url){
+ $('saved').src=url;$('download').href=url;$('download').removeAttribute('aria-disabled');
+ $('saveHint').textContent='长按图片，保存到相册';
+}
+function ensureBrandedSave(d){
+ const token=brandedSaveTicket;
+ if(d!==people[current])return Promise.reject(Error('诗签已切换'));
+ if(brandedSaveURL)return Promise.resolve(brandedSaveURL);
+ if(brandedSaveTask)return brandedSaveTask;
+ const task=(async()=>{
+  // The poem's full-resolution display image is already decoded by setupLayers.
+  // Reuse that image, without fetching a redundant multi-megabyte original.
+  if(!brandedSaveImage)await prepared;
+  if(token!==brandedSaveTicket||d!==people[current])throw Error('诗签已切换');
+  let img=brandedSaveImage;
+  if(!img){
+   try{img=await fetchPicture(previewSource(d),'high')}catch{img=await fetchPicture(d.front,'high')}
+  }
+  if(token!==brandedSaveTicket||d!==people[current])throw Error('诗签已切换');
+  const c=brandedCanvas(img,d.paper),url=c.toDataURL('image/png');
+  c.width=0;c.height=0;
+  if(!url.startsWith('data:image/png'))throw Error('invalid image');
+  brandedSaveURL=url;publishBrandedSave(url);
+  if($('saved').decode)try{await $('saved').decode()}catch{}
+  return url;
+ })();
+ brandedSaveTask=task;
+ task.catch(()=>{if(brandedSaveTask===task)brandedSaveTask=null});
+ return task
+}
+function warmBrandedSave(){
+ const d=people[current],token=brandedSaveTicket,seq=ticket;
+ const run=()=>{if(token===brandedSaveTicket&&seq===ticket&&step===2)ensureBrandedSave(d).catch(()=>{})};
+ if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:1200});else setTimeout(run,150);
+}
 async function prepareBrandedSave(){
- const d=people[current],token=++brandedSaveTicket;
- if(brandedSaveURL){$('saved').src=$('download').href=brandedSaveURL;$('download').removeAttribute('aria-disabled');$('saveHint').textContent='长按图片，保存到相册';return}
+ const d=people[current],token=brandedSaveTicket;
+ if(brandedSaveURL){publishBrandedSave(brandedSaveURL);return}
  $('download').setAttribute('aria-disabled','true');$('saved').removeAttribute('src');$('saveHint').textContent='正在准备诗签…';
  try{
-  const img=new Image();img.src=d.front;
-  if(img.decode){try{await img.decode()}catch{await new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no}})}}else await new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no}});
-  if(token!==brandedSaveTicket||d!==people[current])return;
-  const c=brandedCanvas(img,d.paper),url=c.toDataURL('image/png');
-  if(!url.startsWith('data:image/png'))throw Error('invalid image');
-  brandedSaveURL=url;$('saved').src=$('download').href=url;$('download').removeAttribute('aria-disabled');$('saveHint').textContent='长按图片，保存到相册';
+  const url=await ensureBrandedSave(d);
+  if(token===brandedSaveTicket&&d===people[current])publishBrandedSave(url);
  }catch(e){if(token!==brandedSaveTicket)return;$('saveHint').textContent='诗签图片暂未生成，请关闭后重试。';console.error('诗签字标',e)}
 }
 
@@ -755,7 +786,7 @@ async function setupLayers(d,seq,bookToken=null){
  }
  try{await decodeSource(isBook?d.front:previewSource(d))}catch{await decodeSource(d.front)}
  if(isBook?token!==bookRenderToken:seq!==ticket||token!==layerTicket)return;
- if(!isBook)card.style.setProperty('--front','url("'+img.src+'")');
+ if(!isBook){brandedSaveImage=img;card.style.setProperty('--front','url("'+img.src+'")');}
  let lineResults=[];if(!isBook){card.classList.remove('noCanvas');card.querySelectorAll('.segment,.inkLine').forEach(x=>x.remove());segs=[];}
  const w=img.naturalWidth,h=img.naturalHeight,n=w*h;
  const raw=canvasElement(w,h),rc=pxCanvas(raw);rc.drawImage(img,0,0);
@@ -848,7 +879,7 @@ function begin(k,sharedName=null){
  $('skip').hidden=false;$('skip').textContent='读诗';card.className='';
  $('cardFrame').style.setProperty('--art-paper',d.paper);card.style.backgroundColor=d.paper;card.setAttribute('aria-label',d.title);
  card.style.setProperty('--front','url("'+previewSource(d)+'")');
- ++brandedSaveTicket;brandedSaveURL='';$('saved').removeAttribute('src');$('download').removeAttribute('href');$('download').setAttribute('aria-disabled','true');
+ ++brandedSaveTicket;brandedSaveURL='';brandedSaveImage=null;brandedSaveTask=null;$('saved').removeAttribute('src');$('download').removeAttribute('href');$('download').setAttribute('aria-disabled','true');
  $('download').download=d.title+(false?'.webp':'.png');
  $('saved').alt=d.title;
  $('scenery').className='other';$('scenery').firstElementChild.src=previewSource(d);$('scenery').firstElementChild.onerror=()=>{const a=$('scenery').firstElementChild;a.onerror=null;a.src=d.front};
@@ -898,7 +929,7 @@ async function finish(){
  $('letter').hidden=true;$('poemStage').hidden=false;$('tail').hidden=false;resetWordEnd();resetWordAuto(!!people[current].sources.length);
  segs.forEach(el=>el.classList.add('on'));card.classList.add('monochrome','finish');
  later(()=>{card.classList.add('colorDone')},2450);
- $('skip').hidden=true;$('moveOn').hidden=false;refresh()
+ $('skip').hidden=true;$('moveOn').hidden=false;refresh();warmBrandedSave()
 }
 $('skip').onclick=()=>statusNow==='letter'?poem():finish();
 $('moveOn').onclick=()=>{stopAuto();resetWordEnd();resetWordAuto(!!people[current].sources.length);wordEntryScroll(people[current].sources.length||!people[current].common?$('own'):$('ending'));refresh()};
