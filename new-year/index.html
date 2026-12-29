@@ -465,6 +465,9 @@ h1,h2,p,figure,blockquote{margin:0;font-weight:400}
 #bookBrandFallback{font-size:clamp(7.5px,3.1cqw,14.5px)}
 #savebox .link[aria-disabled="true"]{pointer-events:none;opacity:.32}
 
+
+/* Leave a clear gap between the book page and its back control. */
+#collectionClose{top:max(0px,env(safe-area-inset-top));left:8px;height:44px;min-height:44px;padding:0 8px}
 </style>
 </head>
 <body>
@@ -514,7 +517,7 @@ h1,h2,p,figure,blockquote{margin:0;font-weight:400}
  <button class="dismiss" id="close" aria-label="关闭">×</button>
  <img id="saved" alt="蒙蒙 · 那一面">
  <p id="saveHint">长按图片，保存到相册</p>
- <div><a class="link" id="download" download="蒙蒙-那一面.jpg">下载图片</a><button class="link" id="share" hidden>分享图片</button></div>
+ <div hidden aria-hidden="true"><a class="link" id="download" download="蒙蒙-那一面.jpg" tabindex="-1"></a><button class="link" id="share" hidden>分享图片</button></div>
 </div>
 <div role="status" id="tip" hidden></div>
 <script>
