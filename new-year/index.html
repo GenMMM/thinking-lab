@@ -452,6 +452,19 @@ h1,h2,p,figure,blockquote{margin:0;font-weight:400}
 @media(max-width:350px){#bookClosing .link{font-size:.7rem;padding:0 3px;letter-spacing:.02em}}
 @media(prefers-reduced-motion:reduce){#ending.arriving h2,#ending.arriving .signature,#ending.arriving .actions,#ending.arriving #collectionOpen{animation:none!important}}
 
+
+/* Thinking Lab publisher's mark: a slim paper footer outside the original picture. */
+#cardFrame{width:min(94vw,calc((var(--h) - 127px)*.5775),465px);background:var(--art-paper,#fff7e8);box-shadow:0 3px 9px #54392010,0 13px 45px #54392017;border-radius:2px;overflow:hidden;container-type:inline-size;flex:none}
+#cardFrame #card{width:100%;min-width:0;box-shadow:none;border-radius:0}
+#cardBrand,#bookBrandFallback{width:100%;aspect-ratio:1/.065;display:flex;align-items:center;justify-content:center;background:var(--art-paper,#fff7e8);color:#52665e;font:400 clamp(8px,2.5vw,14px)/1 Georgia,'Times New Roman',serif;letter-spacing:.15em;white-space:nowrap}
+#cardBrand{opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+#card.finish + #cardBrand{opacity:1;transition-delay:1.45s}
+#cardBrand{font-size:clamp(7.5px,3.1cqw,14.5px)}
+#bookPage:not(.isClosing){width:min(95vw,calc((var(--h) - 126px)*.5775),480px);aspect-ratio:1/1.731666667;container-type:inline-size}
+#bookPage.plainArt #bookArt{height:96.246%;object-fit:fill}
+#bookBrandFallback{font-size:clamp(7.5px,3.1cqw,14.5px)}
+#savebox .link[aria-disabled="true"]{pointer-events:none;opacity:.32}
+
 </style>
 </head>
 <body>
@@ -478,7 +491,7 @@ h1,h2,p,figure,blockquote{margin:0;font-weight:400}
 <div id="personal" hidden>
  <section id="performance" class="screen" aria-label="从你的话里拾得一首诗">
    <div id="letter"><p><span></span></p><p><span></span></p><p><span></span><span></span></p><p><span></span><span></span></p></div>
-   <div id="poemStage" hidden><figure id="card" aria-label="诗画"><canvas id="paperLayer" aria-hidden="true"></canvas><canvas id="graph" aria-hidden="true"></canvas><canvas id="complete" aria-hidden="true"></canvas></figure></div>
+   <div id="poemStage" hidden><div id="cardFrame"><figure id="card" aria-label="诗画"><canvas id="paperLayer" aria-hidden="true"></canvas><canvas id="graph" aria-hidden="true"></canvas><canvas id="complete" aria-hidden="true"></canvas></figure><div id="cardBrand" aria-label="Thinking Lab">Thinking Lab</div></div></div>
    <button id="skip" hidden>看完整首诗</button><button id="moveOn" class="hint" hidden>还记得那时说过的话吗？</button>
   </section>
   <div id="tail" hidden><div id="scenery"><img alt="雪山前的草坡上，一只黑白猫静静地望向河谷。"></div>
@@ -494,13 +507,13 @@ h1,h2,p,figure,blockquote{margin:0;font-weight:400}
 <section id="collection" hidden aria-label="我们的诗画集">
  <button id="collectionClose" class="link">返回</button>
  <div id="collectionIntro"><button id="collectionStart" type="button" aria-label="看看，有没有你熟悉的声音？">看看，有没有你熟悉的声音？</button></div>
- <div id="bookView" hidden><div id="bookPage"><img id="bookArt" alt=""><div id="bookClosing" hidden><h2>愿新的一年，<br>有好书，也有好运气。</h2><div class="signature">Thinking Lab</div><div class="bookCloseActions"><button id="bookReturnPoem" class="link">回到诗签</button><button id="bookSavePoem" class="link">保存诗签</button><button id="bookReturnLeaf" class="link">回到扉页</button></div><button id="bookAgainCollection" class="link">我们的诗画集</button></div></div><nav id="bookNav" aria-label="翻页"><button id="prevPage" aria-label="上一页">‹</button><span id="pageCount"></span><button id="nextPage" aria-label="下一页">›</button></nav></div>
+ <div id="bookView" hidden><div id="bookPage"><img id="bookArt" alt=""><div id="bookBrandFallback" hidden>Thinking Lab</div><div id="bookClosing" hidden><h2>愿新的一年，<br>有好书，也有好运气。</h2><div class="signature">Thinking Lab</div><div class="bookCloseActions"><button id="bookReturnPoem" class="link">回到诗签</button><button id="bookSavePoem" class="link">保存诗签</button><button id="bookReturnLeaf" class="link">回到扉页</button></div><button id="bookAgainCollection" class="link">我们的诗画集</button></div></div><nav id="bookNav" aria-label="翻页"><button id="prevPage" aria-label="上一页">‹</button><span id="pageCount"></span><button id="nextPage" aria-label="下一页">›</button></nav></div>
 </section>
 <audio id="bgm" loop preload="auto" playsinline></audio>
 <div id="savebox" hidden role="dialog" aria-modal="true" aria-label="保存诗签">
  <button class="dismiss" id="close" aria-label="关闭">×</button>
  <img id="saved" alt="蒙蒙 · 那一面">
- <p>长按图片，保存到相册</p>
+ <p id="saveHint">长按图片，保存到相册</p>
  <div><a class="link" id="download" download="蒙蒙-那一面.jpg">下载图片</a><button class="link" id="share" hidden>分享图片</button></div>
 </div>
 <div role="status" id="tip" hidden></div>
@@ -666,6 +679,35 @@ function clampByte(x){return Math.max(0,Math.min(255,x))}
 function easeUnit(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function canvasElement(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function pxCanvas(c){return c.getContext('2d',{willReadFrequently:true})}
+
+// Paint the mark on a narrow new paper strip, preserving every pixel of the artwork.
+function brandedCanvas(image,paper){
+ const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height,footer=Math.round(w*.065);
+ const c=canvasElement(w,h+footer),ctx=c.getContext('2d');
+ ctx.drawImage(image,0,0,w,h);ctx.fillStyle=paper;ctx.fillRect(0,h,w,footer);
+ const font=w*.031,space=font*.15,chars=[...'Thinking Lab'];
+ ctx.font='400 '+font+'px Georgia, "Times New Roman", serif';ctx.textBaseline='middle';ctx.fillStyle='#52665e';
+ const widths=chars.map(ch=>ctx.measureText(ch).width);
+ const sum=widths.reduce((a,b)=>a+b,0)+space*(chars.length-1);
+ let x=(w-sum)/2;
+ chars.forEach((ch,i)=>{ctx.fillText(ch,x,h+footer/2);x+=widths[i]+space});
+ return c
+}
+let brandedSaveTicket=0,brandedSaveURL='';
+async function prepareBrandedSave(){
+ const d=people[current],token=++brandedSaveTicket;
+ if(brandedSaveURL){$('saved').src=$('download').href=brandedSaveURL;$('download').removeAttribute('aria-disabled');$('saveHint').textContent='长按图片，保存到相册';return}
+ $('download').setAttribute('aria-disabled','true');$('saved').removeAttribute('src');$('saveHint').textContent='正在准备诗签…';
+ try{
+  const img=new Image();img.src=d.front;
+  if(img.decode){try{await img.decode()}catch{await new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no}})}}else await new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no}});
+  if(token!==brandedSaveTicket||d!==people[current])return;
+  const c=brandedCanvas(img,d.paper),url=c.toDataURL('image/png');
+  if(!url.startsWith('data:image/png'))throw Error('invalid image');
+  brandedSaveURL=url;$('saved').src=$('download').href=url;$('download').removeAttribute('aria-disabled');$('saveHint').textContent='长按图片，保存到相册';
+ }catch(e){if(token!==brandedSaveTicket)return;$('saveHint').textContent='诗签图片暂未生成，请关闭后重试。';console.error('诗签字标',e)}
+}
+
 function parseHex(hex){return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]}
 function setCanvasSize(c,w,h){c.width=w;c.height=h;return c.getContext('2d')}
 function setupFallback(d,img){
@@ -684,7 +726,7 @@ async function setupLayers(d,seq,bookToken=null){
  let lineResults=[];if(!isBook){card.classList.remove('noCanvas');card.querySelectorAll('.segment,.inkLine').forEach(x=>x.remove());segs=[];}
  const w=img.naturalWidth,h=img.naturalHeight,n=w*h;
  const raw=canvasElement(w,h),rc=pxCanvas(raw);rc.drawImage(img,0,0);
- let original;try{original=rc.getImageData(0,0,w,h)}catch(e){if(isBook)return d.front;setupFallback(d,img);return}
+ let original;try{original=rc.getImageData(0,0,w,h)}catch(e){if(isBook){try{return brandedCanvas(img,d.paper).toDataURL('image/webp',.96)}catch{return null}}setupFallback(d,img);return}
  const src=original.data, art=new Uint8ClampedArray(src), ink=[56,101,107], base=parseHex(d.paper);
  const cleanText=new Uint8Array(n);
  const paperCanvas=isBook?canvasElement(w,h):$('paperLayer'), sketchCanvas=isBook?canvasElement(w,h):$('graph'),colorCanvas=isBook?canvasElement(w,h):$('complete');
@@ -759,7 +801,7 @@ async function setupLayers(d,seq,bookToken=null){
   co[o]=art[o];co[o+1]=art[o+1];co[o+2]=art[o+2];co[o+3]=Math.round(pigment*255);
  }
  sketchCtx.putImageData(sketch,0,0);colorCtx.putImageData(col,0,0);
- if(isBook){const display=canvasElement(w,h),ctx=display.getContext('2d');ctx.drawImage(paperCanvas,0,0);ctx.drawImage(colorCanvas,0,0);lineResults.forEach(([line,y])=>ctx.drawImage(line,0,y));return display.toDataURL('image/webp',.96);}
+ if(isBook){const display=canvasElement(w,h),ctx=display.getContext('2d');ctx.drawImage(paperCanvas,0,0);ctx.drawImage(colorCanvas,0,0);lineResults.forEach(([line,y])=>ctx.drawImage(line,0,y));return brandedCanvas(display,d.paper).toDataURL('image/webp',.96);}
 }
 
 function begin(k,sharedName=null){
@@ -771,9 +813,9 @@ function begin(k,sharedName=null){
  $('letter').hidden=false;$('letter').style.opacity='1';letter.forEach(el=>{el.style.transition='none';el.classList.remove('on')});
  $('letter').getBoundingClientRect();letter.forEach(el=>el.style.transition='');
  $('skip').hidden=false;$('skip').textContent='读诗';card.className='';
- card.style.backgroundColor=d.paper;card.setAttribute('aria-label',d.title);
+ $('cardFrame').style.setProperty('--art-paper',d.paper);card.style.backgroundColor=d.paper;card.setAttribute('aria-label',d.title);
  card.style.setProperty('--front','url("'+d.front+'")');
- $('saved').src=$('download').href=d.front;
+ ++brandedSaveTicket;brandedSaveURL='';$('saved').removeAttribute('src');$('download').removeAttribute('href');$('download').setAttribute('aria-disabled','true');
  $('download').download=d.title+(false?'.webp':'.png');
  $('saved').alt=d.title;
  $('scenery').className='other';$('scenery').firstElementChild.src=d.front;
@@ -859,7 +901,7 @@ if(window.visualViewport)window.visualViewport.addEventListener('resize',refresh
 function modalOpen(){
  mode='';cancelWordEntry();stopAuto();resetWordAuto(false);if(wordEndActive())resetWordEnd('done');$('savebox').hidden=false;
  sc.setAttribute('inert','');sc.setAttribute('aria-hidden','true');
- $('back').hidden=true;$('music').hidden=true;$('close').focus({preventScroll:true})
+ $('back').hidden=true;$('music').hidden=true;$('close').focus({preventScroll:true});prepareBrandedSave()
 }
 function modalClose(){
  $('savebox').hidden=true;sc.removeAttribute('inert');sc.removeAttribute('aria-hidden');
@@ -887,12 +929,13 @@ function renderPage(){
  const token=++bookRenderToken,closing=page===order.length;
  $('pageCount').textContent=(page+1)+' / '+(order.length+1);
  $('prevPage').disabled=page===0;$('nextPage').disabled=closing;
- $('bookClosing').hidden=!closing;bookArt.hidden=closing;bookPage.classList.toggle('isClosing',closing);
+ $('bookClosing').hidden=!closing;bookArt.hidden=closing;$('bookBrandFallback').hidden=true;bookPage.classList.remove('plainArt');bookPage.classList.toggle('isClosing',closing);
  if(closing){bookArt.classList.remove('loadingArt');return}
  let k=order[page],d=people[k];bookArt.alt=d.title;
  if(bookCache.has(k)){bookArt.src=bookCache.get(k);bookArt.classList.remove('loadingArt');return}
  bookArt.classList.add('loadingArt');
- setupLayers(d,ticket,token).then(url=>{if(token!==bookRenderToken||collection.hidden)return;bookArt.src=url||d.front;bookArt.classList.remove('loadingArt');bookCache.set(k,bookArt.src);if(bookCache.size>5)bookCache.delete(bookCache.keys().next().value)}).catch(()=>{if(token!==bookRenderToken)return;bookArt.src=d.front;bookArt.classList.remove('loadingArt')});
+ function bookFallback(){if(token!==bookRenderToken||collection.hidden)return;bookArt.src=d.front;bookPage.classList.add('plainArt');$('bookBrandFallback').style.setProperty('--art-paper',d.paper);$('bookBrandFallback').hidden=false;bookArt.classList.remove('loadingArt')}
+ setupLayers(d,ticket,token).then(url=>{if(token!==bookRenderToken||collection.hidden)return;if(!url){bookFallback();return}bookArt.src=url;bookArt.classList.remove('loadingArt');bookCache.set(k,bookArt.src);if(bookCache.size>5)bookCache.delete(bookCache.keys().next().value)}).catch(bookFallback);
 }
 function openCollection(){cancelWordEntry();stopAuto();resetWordAuto(false);if(wordEndActive())resetWordEnd('done');++collectionTicket;flipping=false;collection.hidden=false;sc.setAttribute('inert','');sc.setAttribute('aria-hidden','true');$('back').hidden=true;controls.hidden=true;$('collectionIntro').hidden=false;bookView.hidden=true;page=0;bookArt.removeAttribute('src');$('collectionStart').focus({preventScroll:true})}
 function closeCollection(){++bookRenderToken;++collectionTicket;bookPage.className='';flipping=false;collection.hidden=true;sc.removeAttribute('inert');sc.removeAttribute('aria-hidden');$('back').hidden=false;$('collectionOpen').focus({preventScroll:true});refresh()}
